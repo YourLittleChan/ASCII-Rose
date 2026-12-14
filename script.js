@@ -1,6 +1,6 @@
 "use strict";
 
-/* ---------- настройки (можно крутить) ---------- */
+/* (можно крутить) */
 const HUD_NAME = "rose.py";   // подпись слева внизу
 const HUD_YEAR = 2026;
 const COLS = 92;              // ширина конверта в символах
@@ -37,7 +37,7 @@ const VIOLET = [218, 128, 236];
 const RED = [236, 48, 64];
 const RED_HI = [255, 120, 128];
 
-/* ---------- утилиты ---------- */
+/* утилиты */
 const clamp01 = v => (v < 0 ? 0 : v > 1 ? 1 : v);
 const span = (t, r) => clamp01((t - r[0]) / (r[1] - r[0]));
 const easeInOut = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -52,7 +52,7 @@ function rgba(r, g, b, a) {
     return "rgba(" + (r | 0) + "," + (g | 0) + "," + (b | 0) + "," + a.toFixed(2) + ")";
 }
 
-/* ---------- состояние ---------- */
+/* состояние */
 const canvas = document.getElementById("roseCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -75,9 +75,7 @@ let hudGlyphs = 0;
 let hudFps = 60;
 let hudStamp = 0;
 
-/* ============================================================
-   раскладка
-   ============================================================ */
+/* раскладка */
 function buildLayout() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
@@ -91,7 +89,7 @@ function buildLayout() {
 
     S = Math.min(H, W * 1.25); // «рабочая» единица: на телефоне и на ПК композиция одинаковая
 
-    /* --- конверт --- */
+    /* конверт */
     const ew = Math.min(W * 0.84, S * 0.83);
     const eh = ew / 1.34;
     const cw = ew / COLS;
@@ -152,7 +150,7 @@ function buildLayout() {
         }
     }
 
-    /* --- роза --- */
+    /* роза */
     const rf = Math.max(9, S * 0.0118);
     const offY = (H - 0.8 * S) * 0.25;
 
@@ -225,9 +223,7 @@ function drawStars(time) {
     }
 }
 
-/* ============================================================
-   конверт
-   ============================================================ */
+/* конверт */
 
 // лежит ли точка внутри поднятого клапана (f: 1 — закрыт, 0 — стоит ребром, -1 — откинут вверх)
 function inFlap(px, py, f) {
@@ -356,9 +352,7 @@ function drawFrontDust(rv) {
     }
 }
 
-/* ============================================================
-   сердце
-   ============================================================ */
+/* сердце */
 function forEachHeartCell(scale, fn) {
     const hw = env.w * 0.265 * scale;
     const hh = env.h * 0.37 * scale;
@@ -477,9 +471,7 @@ function drawParticles() {
     }
 }
 
-/* ============================================================
-   роза: стебель, листья, бутон
-   ============================================================ */
+/* роза: стебель, листья, бутон */
 function drawStem(p, bloomP) {
     const yBottom = rose.stemBottom;
     const yTop = rose.stemTop;
@@ -617,9 +609,7 @@ function drawBloom(p, time) {
     ctx.restore();
 }
 
-/* ============================================================
-   «For You» — пишется от руки, впереди светится точка-перо
-   ============================================================ */
+/* «For You» — пишется от руки, впереди светится точка-перо */
 function drawForYou(p, time) {
     const text = "For You";
     const targetW = Math.min(W * 0.56, S * 0.5);
@@ -675,9 +665,7 @@ function drawForYou(p, time) {
     ctx.restore();
 }
 
-/* ============================================================
-   HUD в левом нижнем углу
-   ============================================================ */
+/* HUD в левом нижнем углу */
 function drawHud(label, now) {
     if (now - hudStamp > 120) {
         hudStamp = now;
@@ -709,9 +697,7 @@ function drawHud(label, now) {
     ctx.restore();
 }
 
-/* ============================================================
-   главный цикл
-   ============================================================ */
+/* главный цикл */
 function frame(now) {
     const dt = Math.min(0.05, Math.max(0.0001, (now - lastTime) / 1000));
     lastTime = now;
@@ -775,9 +761,7 @@ function frame(now) {
     requestAnimationFrame(frame);
 }
 
-/* ============================================================
-   ввод
-   ============================================================ */
+/* ввод */
 function press() {
     const now = performance.now();
 
